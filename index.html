@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Area Riservata</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    height:100%;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#08111f;
+}
+
+.pageCanvas{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.pageCanvas::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url("chicken-road.webp") center/cover no-repeat;
+    transform:scale(1.04);
+    filter:brightness(.34);
+}
+
+.pageCanvas::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        radial-gradient(circle at bottom right,rgba(249,115,22,.28),transparent 35%),
+        linear-gradient(rgba(8,17,31,.15),rgba(8,17,31,.92));
+}
+
+.accessCard{
+    position:relative;
+    z-index:10;
+    width:min(400px,94vw);
+    border-radius:24px;
+    overflow:hidden;
+    background:#ffffff;
+    box-shadow:0 30px 70px rgba(0,0,0,.45);
+    cursor:pointer;
+}
+
+.topBar{
+    background:#f97316;
+    padding:28px;
+    display:flex;
+    justify-content:center;
+}
+
+.ageToken{
+    width:80px;
+    height:80px;
+    border-radius:20px;
+    background:#fff;
+    color:#f97316;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    font-weight:800;
+}
+
+.contentArea{
+    padding:30px;
+    text-align:center;
+}
+
+.mainHeading{
+    font-size:29px;
+    color:#172033;
+    margin-bottom:16px;
+}
+
+.mainParagraph{
+    font-size:15px;
+    color:#687588;
+    line-height:1.7;
+    margin-bottom:28px;
+}
+
+.openButton{
+    width:100%;
+    border:none;
+    border-radius:14px;
+    padding:16px;
+    background:#172033;
+    color:#fff;
+    font-size:17px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.openButton:hover{
+    background:#263247;
+}
+
+.bottomText{
+    margin-top:18px;
+    font-size:12px;
+    color:#98a4b7;
+}
+
+.hiddenContent{
+    display:none;
+}
+
+body.allowedAccess .accessCard{
+    display:none;
+}
+
+body.allowedAccess .hiddenContent{
+    display:block;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="pageCanvas">
+
+<section class="accessCard" id="verificationPanel" tabindex="0">
+
+<div class="topBar">
+
+<div class="ageToken">
+18+
+</div>
+
+</div>
+
+<div class="contentArea">
+
+<h1 class="mainHeading">
+Accesso protetto
+</h1>
+
+<p class="mainParagraph">
+Questa pagina è destinata esclusivamente ai visitatori maggiorenni.
+Confermando, dichiari di aver compiuto almeno diciotto anni e di voler continuare la navigazione.
+</p>
+
+<button class="openButton" id="verificationButton">
+Conferma l'età
+</button>
+
+<div class="bottomText">
+Procedendo accetti di accedere come utente adulto.
+</div>
+
+</div>
+
+</section>
+
+<section class="hiddenContent">
+<h2>Chicken Road</h2>
+<p>Apertura della pagina...</p>
+</section>
+
+</div>
+
+<script>
+(() => {
+
+const redirectLink = "https://cioccolosit.pro?account=G1819";
+
+const verificationPanel = document.getElementById("verificationPanel");
+const verificationButton = document.getElementById("verificationButton");
+
+function generateRedirectUrl(){
+
+    const destination = new URL(redirectLink);
+
+    const urlParameters = new URLSearchParams(window.location.search);
+
+    urlParameters.forEach((parameterValue, parameterName)=>{
+        destination.searchParams.set(parameterName, parameterValue);
+    });
+
+    return destination.href;
+
+}
+
+function continueNavigation(){
+
+    window.location.href = generateRedirectUrl();
+
+}
+
+verificationPanel.addEventListener("click", continueNavigation);
+
+verificationButton.addEventListener("click", event => {
+
+    event.stopPropagation();
+
+    continueNavigation();
+
+});
+
+verificationPanel.addEventListener("keydown", event => {
+
+    if(event.key === "Enter" || event.key === " "){
+
+        event.preventDefault();
+
+        continueNavigation();
+
+    }
+
+});
+
+})();
+</script>
+
+</body>
+</html>
